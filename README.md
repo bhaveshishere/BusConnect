@@ -6,6 +6,16 @@ Built with React + Vite + Tailwind CSS. The production build is a **single self-
 
 ---
 
+## Fix the current GitHub Pages site
+
+The live URL is **https://bhaveshishere.github.io/BusConnect/**.
+Pages must serve the compiled site, not the repository root: the root
+`index.html` loads `/src/main.tsx`, which browsers cannot run directly.
+
+For the quickest fix, open [Settings → Pages](https://github.com/bhaveshishere/BusConnect/settings/pages),
+keep **Deploy from a branch**, and change the folder from **`/ (root)`** to
+**`/docs`** on **`main`**, then **Save**. Wait for the Pages deployment to finish.
+
 ## Present it now (no build needed)
 
 The ready-to-host deck is already built at **`docs/index.html`**.
@@ -28,29 +38,28 @@ Every time you update `docs/index.html`, the site updates automatically.
 2. Open **Settings → Pages → Source** and select **GitHub Actions**.
 3. Push to `main`. The included workflow (`.github/workflows/deploy.yml`) installs, builds and deploys automatically.
 
-> The first deploy may ask you to allow the workflow to use Pages: **Settings → Actions → General → Workflow permissions → Read and write**, and approve the `github-pages` environment if prompted.
+> Merge the workflow into `main` before selecting GitHub Actions. If needed, run **Actions → Deploy to GitHub Pages → Run workflow** on `main`. The workflow requests only the permissions it needs; no repository-wide write permission is required. Approve the `github-pages` environment if your repository requires it.
 
 ---
 
 ## Run locally
 
 ```bash
-npm install
+npm ci
 npm run dev      # local preview
 npm run build    # produces dist/index.html (single file)
 npm run preview  # serve the production build
 ```
 
-Node 20+ recommended.
+Node 22 recommended (Vite requires Node 20.19+ or 22.12+).
 
 ## Refresh the prebuilt file after edits
 
 ```bash
-npm run build
-cp dist/index.html docs/index.html
+npm run build:pages
 ```
 
-Commit the updated `docs/index.html` and Pages will redeploy.
+Commit the updated `docs/index.html` and `docs/.nojekyll` to `main` and branch-based Pages will redeploy. If using the GitHub Actions option instead, just push source changes to `main`; no generated files need updating.
 
 ---
 

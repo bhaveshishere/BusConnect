@@ -276,9 +276,6 @@ export function ThanksSlide() {
           <div className="h-1.5 w-1.5 rounded-full bg-sun" />
           <div className="text-[18px] font-semibold">Bhavesh B Nair</div>
         </div>
-        <div className="rise mt-6 text-[13px] tracking-wide text-white/45" style={d(6)}>
-          IEEE TECHSORTIUM · Phase 2 — DHRUVA · powered by IEEE YESS'26
-        </div>
       </div>
     </div>
   );

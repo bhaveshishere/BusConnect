@@ -137,7 +137,7 @@ export function RouteBar({
         {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
       </div>
       <div className={`absolute left-[64px] top-[48px] font-mono text-[11px] font-bold tracking-widest ${dark ? "text-white/40" : "text-ink/35"}`}>
-        TEAM DE NOVO · IEEE TECHSORTIUM — DHRUVA
+        TEAM DE NOVO
       </div>
     </div>
   );

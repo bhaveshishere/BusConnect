@@ -31,12 +31,6 @@ export function TitleSlide() {
       <div className="absolute -bottom-52 -left-32 h-[460px] w-[460px] rounded-full bg-leaf/15 blur-3xl" />
 
       <div className="relative flex h-full flex-col px-14 pb-[84px] pt-10">
-        <div className="rise flex flex-wrap items-center gap-2 text-[13px] font-semibold" style={d(0)}>
-          <span className="rounded-full bg-white px-3 py-1 font-bold tracking-wide text-ink">IEEE TECHSORTIUM</span>
-          <span className="rounded-full bg-sun px-3 py-1 font-bold text-ink">PHASE 2 — DHRUVA</span>
-          <span className="rounded-full border border-white/20 px-3 py-1 text-white/80">powered by IEEE YESS'26</span>
-        </div>
-
         <div className="mt-10 grid flex-1 grid-cols-[1.15fr_1fr] gap-10">
           <div className="flex flex-col">
             <div className="rise font-mono text-sm font-bold tracking-[0.3em] text-sun" style={d(1)}>

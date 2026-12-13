@@ -1,6 +1,6 @@
 # Bus Connect — Pitch Deck (Team De Novo)
 
-An interactive 13-slide pitch deck for **Bus Connect**, presented at **IEEE TECHSORTIUM · Phase 2 — DHRUVA** (powered by IEEE YESS'26) by **Krishnapriya V** and **Bhavesh B Nair**.
+An interactive 13-slide pitch deck for **Bus Connect**, presented by **Krishnapriya V** and **Bhavesh B Nair**.
 
 Built with React + Vite + Tailwind CSS. The production build is a **single self-contained `index.html`** (no server, no routing config), so it can be hosted anywhere — including GitHub Pages.
 

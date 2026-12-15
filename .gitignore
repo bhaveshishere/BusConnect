@@ -4,3 +4,6 @@ dist
 *.local
 .vite
 .shots
+
+# Local browser-test tools and scratch artifacts
+.cache/

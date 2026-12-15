@@ -1,0 +1,45 @@
+export const stops = [
+  "Aluva",
+  "Kalamassery",
+  "Edappally",
+  "Palarivattom",
+  "Kaloor",
+  "MG Road",
+  "Marine Drive",
+];
+export const buses = [
+  {
+    id: "BC 101",
+    name: "Malabar Express",
+    route: "Aluva → Marine Drive",
+    eta: 3,
+    seats: 18,
+    crowd: "Comfortable",
+    fare: 32,
+    color: "#a3e7ca",
+    progress: 29,
+  },
+  {
+    id: "BC 204",
+    name: "City Rider",
+    route: "Aluva → Marine Drive",
+    eta: 7,
+    seats: 6,
+    crowd: "Filling up",
+    fare: 28,
+    color: "#f9cd73",
+    progress: 51,
+  },
+  {
+    id: "BC 308",
+    name: "Greenline",
+    route: "Aluva → Marine Drive",
+    eta: 12,
+    seats: 0,
+    crowd: "Standing only",
+    fare: 30,
+    color: "#ee9a99",
+    progress: 76,
+  },
+];
+export type Bus = (typeof buses)[number];

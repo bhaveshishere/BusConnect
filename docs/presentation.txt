@@ -1,0 +1,108 @@
+BUS CONNECT — TEAM DE NOVO
+Presentation by Krishnapriya V and Bhavesh B Nair
+
+1. Bus Connect
+
+SLIDE CONTENT
+IDEA PITCH Bus Connect Not just where your bus is — but how crowded it is, and when seats open up ahead. TEAM De Novo KV Krishnapriya V BN Bhavesh B Nair Next bus · ETA ~5–8 min Standing Room Edappally Kaloor MG Road Seats opening soon — 14 riders get off at Kaloor, 2 stops before you. 13 & 14 December 2026 Google Meet
+
+SPEAKER NOTES — Krishnapriya
+Good morning, judges. We're Team De Novo — I'm Krishnapriya V, and this is Bhavesh B Nair. Our idea is Bus Connect: it tells you not just where your bus is, but how crowded it is and when seats will open up ahead.
+
+2. The Problem
+
+SLIDE CONTENT
+STOP 02 The Problem A dot on a map isn't enough. Bus Connect “ Is the next bus empty… or packed to the footboard? — every commuter, every morning, at every stop. Daily Commuters GPS apps show only a dot on a map No idea if the bus is empty or packed to the footboard IMPACT Guesswork, missed buses, uncomfortable rides Tourists & Newcomers Unwritten route conventions & local stop nicknames Dynamic intervals, no stop-to-stop signage IMPACT Lost, confused, dependent on strangers Private Bus Owners No live view of trip-level demand Bus bunching burns diesel racing the bus ahead Ticket-to-crowd gaps in peak rush IMPACT Wasted diesel & invisible revenue leaks
+
+SPEAKER NOTES — Krishnapriya
+Every commuter asks one question: is the next bus empty, or packed to the footboard? GPS apps only show a dot. Tourists and newcomers struggle with unwritten routes and local stop nicknames. And private bus owners have no live view of demand — buses bunch up and burn diesel racing each other.
+
+3. Our Solution
+
+SLIDE CONTENT
+STOP 03 Our Solution One low-cost platform. Two sides of the bus. Bus Connect A dual-sided transit platform built for unorganised private stage-carriage bus networks . Real-time Telemetry Live GPS from the bus O-D Ticket Decay Math Who boards, who gets off where Passive Cabin Sensing Anonymous Wi-Fi/BLE density Bus Connect For Commuters & Tourists Where the bus is — live ETA window How crowded it is — right now When seats open up — stops ahead For Bus Owners Trip profitability by time slot Spacing & anti-bunching insights Zero disruption to crew workflow
+
+SPEAKER NOTES — Krishnapriya
+Bus Connect is a low-cost, dual-sided platform for private stage-carriage buses. We combine live telemetry, Origin–Destination ticket math and passive cabin radio sensing. Riders get where, how crowded and when seats open. Owners get profitability and spacing insights — with zero change to the crew's work.
+
+4. Novelty
+
+SLIDE CONTENT
+STOP 04 Novelty & Differentiators The Extra Layer others don't have. Bus Connect Feature Standard Bus Apps Bus Connect Crowd Visibility Static or manual self-reported tags Fused O-D ticket math + passive Wi-Fi/BLE probe density Future Seat Forecast None “Seats Opening Soon” — subtracts riders whose ticket destinations are coming up Newcomer Navigation Route-number lookup Landmark-to-landmark planner: which stop to walk to, which bus, arrival window Operator Value Minimal or none Trip revenue, pass-rush gap & anti-bunching insights Others show where. | We show where + how crowded + when seats open.
+
+SPEAKER NOTES — Krishnapriya
+Here's our extra layer. Other apps rely on manual crowd tags — we fuse ticket math with probe density. Nobody forecasts seats — we predict 'Seats Opening Soon'. Instead of route numbers, a landmark-to-landmark planner. And owners finally get real business value.
+
+5. Architecture
+
+SLIDE CONTENT
+STOP 05 System Architecture From the bus cabin to two screens. Bus Connect 01 · ON THE BUS (EDGE) ESP32 + GPS + Cellular node Auto-starts with the engine Ticket stream [Boarding, Destination, Fare] Wi-Fi / BLE probe scanner Anonymised cabin density 02 · CLOUD ENGINE Map-matching & ETA windows Snaps GPS to road corridors O-D Ticket Decay Engine Live load + seat forecast Probe Fusion Pass-holder calibration Confidence Tiers + Auto-Reset Resets at terminal stands 03 · OUTPUTS Commuter & Tourist App Crowd badges · seat alerts · planner Owner & Operator Dashboard Revenue · bunching · anomalies
+
+SPEAKER NOTES — Krishnapriya
+Architecture in one line: a small edge node on the bus streams GPS, ticket data and anonymised probe counts to our cloud engine, which map-matches, runs the decay math, fuses and scores confidence — and serves two outputs: the rider app and the owner dashboard. Over to Bhavesh.
+
+6. Edge Telemetry
+
+SLIDE CONTENT
+STOP 06 A · Location & Edge Telemetry A tiny box that makes any bus smart. Bus Connect RUGGEDISED CABIN UNIT ESP32 Brain + Wi-Fi/BLE GPS Live position Cellular / M2M Low-cost uplink Probe Scanner Cabin density 12V / 24V bus line Fused step-down Compact Quick-swap enclosure Proto ≈ ₹1,500–2,000 Starts with the engine Fused 12V/24V automotive step-down regulator on the bus power line — no switch, no crew action. Smart data pacing Compact packets every 5–10 s while moving; throttles when parked at stands → minimal monthly data cost. Offline resilience Buffers telemetry in cellular dead zones and map-matches raw GPS onto known road corridors.
+
+SPEAKER NOTES — Bhavesh
+The hardware is an ESP32 with GPS and a low-cost cellular module, powered through a fused step-down regulator from the bus line — so it starts with the engine. It sends compact packets every 5–10 seconds, throttles when parked, and buffers data in dead zones.
+
+7. O-D Ticket Decay
+
+SLIDE CONTENT
+STOP 07 B · Occupancy Engine O-D Ticket Decay: we know who gets off where. Bus Connect READ FROM TICKET LOGS Aluva → Kaloor ₹28 Edappally → Kaloor ₹15 Kalamassery → Vyttila ₹30 THE MATH Load next = Load now + tickets issued − riders whose destination = this stop Increments on ticket issue, auto-decrements as destinations pass → enables downstream seat forecasts . Forecast load along the corridor Seats Available Standing Room Packed 42 SEATS 14 29 44 58 −18 riders get off 40 YOU 33 21 Aluva Kalamassery Edappally Palarivattom Kaloor MG Road Vyttila Packed at Palarivattom → seats open before you board
+
+SPEAKER NOTES — Bhavesh
+This is our core. Every ticket has a boarding stop, destination and fare. We add riders when a ticket is issued and subtract them as their destination passes. So if a bus is packed at Palarivattom but 18 riders hold tickets to Kaloor, we tell the user at MG Road: seats are opening before you board.
+
+8. Calibration & Confidence
+
+SLIDE CONTENT
+STOP 08 B · Occupancy Engine Closing the pass-holder blind spot. Bus Connect Passive Wi-Fi/BLE Probe Counting Counts anonymised smartphone probe bursts — no personal data stored, no door wiring. Bridges un-ticketed students & monthly pass holders in rush hours. Terminal Auto-Reset Baseline count resets at every terminal stand, so small errors never accumulate across the day. Confidence Tiers, not fake precision Rider-friendly tiers with a confidence indicator instead of misleading exact headcounts. V2 (optional): chassis/step load cells — deferred due to mounting & vibration noise; future secondary check only. LIVE FUSION · 7:45 AM COLLEGE RUSH 31 from O-D tickets ~49 probe density estimate FUSE + CALIBRATE What the rider sees Standing Room High confidence +18 un-ticketed students & pass holders bridged — invisible to ticket data alone No personal data stored · counts only · auto-reset at terminals
+
+SPEAKER NOTES — Bhavesh
+Students and pass holders don't get tickets — so we passively count anonymised phone probes to fill that blind spot, with no personal data. Counts reset at terminals so errors never pile up, and we show simple tiers with a confidence level instead of fake headcounts.
+
+9. Commuter App
+
+SLIDE CONTENT
+STOP 09 Dual-Sided UX · Rider Commuter & Tourist App: ride with certainty. Bus Connect Live at Edappally Stop Fort Kochi ~3–5 min Packed updated 8s ago ✨ Seats open at Kaloor (−18) Vyttila Hub ~7–10 min Standing Room updated 8s ago Thripunithura ~12–15 min Seats Available updated 8s ago Seat alert: Fort Kochi bus offloads 18 riders 2 stops before you. Live Corridor Map & Crowd Badges Approaching buses, live ETA windows, real-time occupancy state. Seat-Opening Alerts Know when a crowded bus will offload riders 1–3 stops before your boarding point. From–To Landmark Planner For tourists & newcomers From Lulu Mall → To Marine Drive 1 Walk 4 min to Edappally stop (“Edappally Junction”) 2 Board ‘Fort Kochi’ Direct · or 1-transfer options shown 3 Arrive 9:42–9:48 Comfort score 4/5 · Standing Room Lulu Mall Edappally Jn MG Road Marine Drive
+
+SPEAKER NOTES — Bhavesh
+For riders: a live corridor view with ETA windows and crowd badges, seat-opening alerts, and a From–To planner for tourists — type 'Lulu Mall to Marine Drive' and it says which stop to walk to, which bus to board, and when you'll arrive.
+
+10. Owner Dashboard
+
+SLIDE CONTENT
+STOP 10 Dual-Sided UX · Operator Owner Dashboard: run buses like a business. Bus Connect Bus Connect ₹14,280 Today's revenue 78% Avg load factor 3 Bunching alerts 12 km Dead mileage Demand heatmap · Route 12 6 AM 8 AM 10 AM 12 PM 3 PM 5 PM 7 PM Aluva Kalamassery Edappally Kaloor MG Road Vyttila Low High demand ANTI-BUNCHING Bus #2 is 350 m behind Bus #1 on Route 12. Hold 90 s at Kaloor — save diesel. LOAD vs TICKET GAP 7:40 AM · density ~52 vs 29 tickets → pass-rush gap flagged. Trip Performance & Demand Heatmap High-yield stops, off-peak dead mileage, route profitability by time slot. Anti-Bunching & Fuel Cues Alerts when two buses on the same route get too close — less reckless racing, less wasted diesel. Load-vs-Ticket Anomaly Flags Highlights unusual gaps between estimated cabin density and issued tickets.
+
+SPEAKER NOTES — Bhavesh
+For owners: demand heatmaps and trip revenue by time slot, anti-bunching cues that stop buses racing each other and save diesel, and flags when cabin density doesn't match tickets issued.
+
+11. Risk Mitigation
+
+SLIDE CONTENT
+STOP 11 Risk Mitigation We've thought about what could go wrong. Bus Connect RISK Closed / mixed ticket machines MITIGATION Start with log parsers, Android POS hooks or simulated/opt-in stage feeds before custom hardware taps. Zero manual taps from conductors. RISK Schedule variability MITIGATION Show arrival windows (e.g. ~5–8 min) with clear “last updated” timestamps — never rigid timetable promises. RISK Regulatory & hardware safety MITIGATION Positioned strictly as an analytics & commuter add-on, separate from statutory AIS 140 tracking. Fused, modular quick-swap enclosures. RISK Cold-start adoption MITIGATION Launch on one high-frequency corridor with 2–5 cooperative buses so riders instantly feel reliable live frequency.
+
+SPEAKER NOTES — Krishnapriya
+We planned for the risks: we start with log parsers and POS hooks before any hardware taps, show ETA windows rather than promises, stay separate from statutory AIS 140 hardware, and beat cold-start by launching on one busy corridor.
+
+12. Roadmap
+
+SLIDE CONTENT
+STOP 12 Implementation Roadmap Lean, phased, and ready to roll. Bus Connect → city-wide 1 2 3 PHASE 1 ₹0 Core Software & Math Prototype O-D ticket decay engine Confidence-scoring logic From–To stop/route matcher on sample corridor data OUTCOME Working math + planner demo PHASE 2 ~₹1,500–2,000 Tabletop Hardware Node ESP32 + GPS + BLE/Wi-Fi scanner + cellular Regulated 12V bench supply Live packets streamed to a map dashboard OUTCOME Live node → map, end-to-end PHASE 3 2–5 buses Single-Corridor Field Pilot Partner buses on one busy local route Calibrate pass-rush weights & arrival estimates Validate owner dashboard feedback OUTCOME Real riders, real owners, real data
+
+SPEAKER NOTES — Krishnapriya
+Our roadmap is lean. Phase 1 is the software and math prototype at zero cost. Phase 2 is a tabletop hardware node for about ₹1,500 to 2,000. Phase 3 is a field pilot with 2–5 buses on one busy route.
+
+13. Thank You
+
+SLIDE CONTENT
+Bus Connect Thank you! Every idea counts — and so does every seat. Questions? TEAM De Novo Krishnapriya V Bhavesh B Nair
+
+SPEAKER NOTES — Both
+Bus Connect — because every idea counts, and so does every seat. Thank you! We're happy to take your questions.
+
+All service figures are illustrative sample data.

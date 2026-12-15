@@ -1,6 +1,40 @@
-# Bus Connect — Pitch Deck (Team De Novo)
+# Bus Connect — Presentation & App Demo
 
-An interactive 13-slide pitch deck for **Bus Connect**, presented by **Krishnapriya V** and **Bhavesh B Nair**.
+The main URL opens the original 13-slide pitch deck by **Krishnapriya V** and **Bhavesh B Nair**. The app demo is preserved separately at **`?app=1`**.
+
+## Presentation links and automated readers
+
+After deploying this build:
+
+- **Interactive slides:** `https://bhaveshishere.github.io/BusConnect/#1`
+- **Readable presentation + speaker notes (no JavaScript required):** `https://bhaveshishere.github.io/BusConnect/presentation.html`
+- **Plain-text transcript:** `https://bhaveshishere.github.io/BusConnect/presentation.txt`
+- **App demo:** `https://bhaveshishere.github.io/BusConnect/?app=1`
+
+The build generates readable HTML and text directly from the slide components and speaker notes, and embeds that content into the main HTML as a fallback. It does not require a crawler to execute React. The hash (`#1`) selects a slide in the browser; URL fragments are not sent to GitHub Pages. A third-party reader's fetch error does not by itself establish a hosting failure, and these changes cannot bypass that reader's network restrictions.
+
+When asking an assistant to review the deck, share `presentation.html` or upload `presentation.txt`.
+
+## Interactive app
+
+- **Explore:** a custom isometric SVG city map, selectable buses, zoom controls, and a building-layer toggle. This is an illustrative Kochi corridor, not a geographic navigation map or a WebGL scene.
+- **Journey planner:** choose southbound stops between Aluva and Marine Drive, swap stops, validate the direction, and preview the matching demo buses.
+- **Bus details:** crowd/seat filters, estimated fares, and an expandable stop-by-stop trip preview.
+- **Saved trips:** bookmark routes and restore them from browser-local storage.
+- **Owner dashboard:** sample fleet metrics, demand chart, bus drill-down, and CSV export.
+- **Responsive layout:** desktop sidebar becomes bottom navigation on small screens.
+
+**Demo only:** all bus locations, arrival times, fares, occupancy figures, and business metrics are illustrative. No live GPS, notifications, payments, authentication, or backend telemetry are connected. Journey planning supports one demo southbound corridor; real routing requires an appropriate data source. Saved routes stay in the current browser, not an account.
+
+```bash
+npm ci
+npm run dev -- --host 0.0.0.0
+npm test             # interaction tests in jsdom
+npm run typecheck    # TypeScript validation
+npm run build:pages  # production build + refresh docs/ for Pages
+```
+
+App source lives in `src/App.tsx` and `src/app/`; interaction tests are in `tests/`.
 
 Built with React + Vite + Tailwind CSS. The production build is a **single self-contained `index.html`** (no server, no routing config), so it can be hosted anywhere — including GitHub Pages.
 
@@ -18,7 +52,7 @@ keep **Deploy from a branch**, and change the folder from **`/ (root)`** to
 
 ## Present it now (no build needed)
 
-The ready-to-host deck is already built at **`docs/index.html`**.
+The ready-to-host presentation (with the app at `?app=1`) is already built at **`docs/index.html`**.
 
 ### Option 1 — GitHub Pages, no build step (recommended, 2 minutes)
 
@@ -63,7 +97,7 @@ Commit the updated `docs/index.html` and `docs/.nojekyll` to `main` and branch-b
 
 ---
 
-## Presenting controls
+## Pitch deck presenting controls (`?deck=1`)
 
 | Key / action | What it does |
 | --- | --- |
